@@ -5,8 +5,8 @@
 ## 原理
 该工具利用常见的Nginx反向代理配置，通过在配置文件中空写 Host 简单达到[域前置](https://zh.wikipedia.org/wiki/%E5%9F%9F%E5%89%8D%E7%BD%AE)（Domain fronting）的目的。绕过封锁，理论上支持所有遭SNI RST封锁的网站。
 ## 使用方法
-* [[Windows|使用方法（Windows）]]
-* [[Android|使用方法（Android）]]（待写）
+* [[Windows|使用指南（Windows）]]
+* [[Android|使用指南（Android）]]（待写）
 ## [[常见问题]]
 ## 目前支持的网站
 - [X] Pixiv（`*.pixiv.net`）
