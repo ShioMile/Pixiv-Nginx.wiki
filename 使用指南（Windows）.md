@@ -28,7 +28,9 @@
 
 2. 安装`rootCA.crt`至Windows受信任证书，位置：【控制面板】→【Internet选项】→【内容】选项卡→【证书】→【受信任的根证书列表】→【导入】，**仅导入一次，以后更新无需重复导入。**
 
-![导入根证书](https://user-images.githubusercontent.com/72609717/102513693-71425c80-4083-11eb-8503-638ad212be2e.png)
+![导入根证书forChromium](https://user-images.githubusercontent.com/72609717/102513693-71425c80-4083-11eb-8503-638ad212be2e.png)
+
+> 以上导入根证书设置仅适用于基于Chromium的浏览器（如Chrome、Edge），Firefox不调用系统证书，而自带证书管理器，访问`about:preferences#privacy`→【查看证书】→【证书颁发机构】选项卡，导入证书。
 
 3. `pixiv.net.key`、`pixiv.net.crt`则放入`/conf/ca`文件夹。
 
