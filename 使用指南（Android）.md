@@ -2,7 +2,7 @@
 
 ## 准备工作
 * 已Root的Android手机。
-  * （可选）解锁Bootlock后刷入类原生Android（如LineageOS）。
+  * （可选）解锁Bootlock后刷入类原生Android（如[LineageOS](https://lineageos.org/)）。
 
 * [Termux](https://f-droid.org/zh_Hans/packages/com.termux/)，一款能在Andorid上运行Unix应用的容器。
 
@@ -31,13 +31,13 @@
 5. 运行`Win转换Unix格式.bat`将`nginx.conf`、`pixiv.conf`、`hosts`文件转换成Unix格式后，才能将`/ca/`、`nginx.conf`、`pixiv.conf`复制到Android根目录下`/data/data/com.termux/usr/etc/nginx`中。
    * 复制文件的操作（特别是`/ca/`文件夹）可能遇到SElinux上下文的错误，具体表现为尝试运行时出现`cannot load certificate`错误。解决方案：Termux中输入`su`进入系统终端模式，再输入命令`restorecon -v -R /data/data/com.termux`即可修复。
 
-6. `Systemless hosts`模块包安装后可在`/sbin/.magisk/modules/hosts/system/etc`找到`hosts`文件，第5步中我们已经将Hosts转换为Unix格式，现可自行选择直接替换文件或文本编辑器打开进行复制粘贴。
+6. `Systemless hosts`模块包安装后可在`/sbin/.magisk/modules/hosts/system/etc`找到`hosts`文件，而第5步中已经将Hosts转换为Unix格式，现可自行选择直接替换文件或文本编辑器打开进行复制粘贴。
    > 题外话：`Systemless hosts`模块包可用于去广告，推荐[anti-AD](https://github.com/privacy-protection-tools/anti-AD)；也可用于修正域名解析，例如[googlehosts](https://github.com/googlehosts/hosts)。
 
 7. 复制`RootCA.crt`到手机存储，Android系统设置→安全→凭据存储→从SD卡导入，选择`RootCA.crt`导入。
    * 注意用户证书仅对浏览器有效，如Chromium/Chrome/Webview，App无法使用用户证书。如果需要App使用证书可选择进行下一步操作。
 
-8. （可选）Magisk模块选项卡中搜索`Move Certificates`模块后，安装重启后即可将用户证书移动至系统证书。
+8. （可选）Magisk模块选项卡中搜索`Move Certificates`模块后，安装后重启手机即可将用户证书移动至系统证书。
 
 ![movecert](https://user-images.githubusercontent.com/72609717/103642898-b99abf00-4f4b-11eb-93a3-95f7d2d8e402.png)
 
