@@ -6,7 +6,7 @@
 该工具利用常见的Nginx反向代理配置，通过在配置文件中空写 Host 简单达到[域前置](https://zh.wikipedia.org/wiki/%E5%9F%9F%E5%89%8D%E7%BD%AE)（Domain fronting）的目的。绕过封锁，理论上支持所有遭SNI RST封锁的网站。
 ## 使用方法
 * [[Windows|使用指南（Windows）]]
-* [[Android|使用指南（Android）]]（待写）
+* [[Android|使用指南（Android）]]
 ## [[常见问题]]
 ## 目前支持的网站
 - [X] Pixiv（`*.pixiv.net`）
@@ -18,4 +18,5 @@
 - [x] E-Hentai（`*.e-hentai.org`, `exhentai.org`）
 - [X] MEGA（`mega.nz`）
 - [X] OneDrive（`onedrive.live.com`）
-### [[无法支持的网站]]（待写）
+- [X] Imgur（`imgur.com`，中国IP用户[无法匿名上传](https://help.imgur.com/hc/en-us/articles/207868493-Blocked-from-Uploading)，需注册使用。）
+### [[无法支持的网站]]
