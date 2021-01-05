@@ -32,7 +32,7 @@
    * 复制文件的操作（特别是`/ca/`文件夹）可能遇到SElinux上下文的错误，具体表现为尝试运行时出现`cannot load certificate`错误。解决方案：Termux中输入`su`进入系统终端模式，再输入命令`restorecon -v -R /data/data/com.termux`即可修复。
 
 6. `Systemless hosts`模块包安装后可在`/sbin/.magisk/modules/hosts/system/etc`找到`hosts`文件，第5步中我们已经将Hosts转换为Unix格式，现可自行选择直接替换文件或文本编辑器打开进行复制粘贴。
-   > 题外话：`Systemless hosts`模块包一般主要用于去广告，推荐[anti-AD](https://github.com/privacy-protection-tools/anti-AD)。
+   > 题外话：`Systemless hosts`模块包可用于去广告，推荐[anti-AD](https://github.com/privacy-protection-tools/anti-AD)；也可用于修正域名解析，例如[googlehosts](https://github.com/googlehosts/hosts)。
 
 7. 复制`RootCA.crt`到手机存储，Android系统设置→安全→凭据存储→从SD卡导入，选择`RootCA.crt`导入。
    * 注意用户证书仅对浏览器有效，如Chromium/Chrome/Webview，App无法使用用户证书。如果需要App使用证书可选择进行下一步操作。
@@ -51,3 +51,6 @@
   * 显示错误`nginx: [error] open() "/data/data/com.termux/files/usr/tmp/nginx.pid" failed (2: No such file or directory)`。同上，Nginx已关闭，无需重复关闭。
 
 * 重启Nginx：`sudo nginx -s reload`
+
+## 已知问题
+* `Systemless hosts`模块中写入的Hosts的作用力有时甚至大于代理软件（如[Shadowsocks](https://github.com/shadowsocks/shadowsocks-android)之类），例如添加`127.0.0.1 exmaple.com`，即使**用全局代理也依然无法访问**`exmaple.com`。必须用文本编辑器删除相关项才能代理访问，原因未知。
