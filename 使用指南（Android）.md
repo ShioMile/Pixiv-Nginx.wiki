@@ -14,7 +14,11 @@
 ## 配置
 1. Termux中输入`pkg install nginx`下载安装Nginx；输入`pkg install tsu`下载tsu，可使Termux在Root模式下运行（Nginx反代必须Root模式下使用）。
 
+![installnginx](https://user-images.githubusercontent.com/72609717/103642873-b0a9ed80-4f4b-11eb-8689-74519ff5595a.png)
+
 2. Magisk 设置界面点击`Systemless hosts`下载其模块包，用于向系统写入Hosts文件。
+
+![systemlesshosts](https://user-images.githubusercontent.com/72609717/103642922-c0c1cd00-4f4b-11eb-87ee-90c719b15156.png)
 
 3. PC端下载Pixiv-Nginx，[[重复Windows版教程|使用指南（Windows）#自签证书]]，使用提供的批处理脚本自签证书并移到`/ca/`目录。
    * Termux提供了打包好的OpenSSL包，安装方式自然是`pkg install openssl`，有能力折腾的用户可以在Android上自签证书。本项目提供的文件后缀名`.bat`的批处理脚本**仅适用**于Windows，Unix下的批处理脚本文件后缀名则是`.sh`。
@@ -28,11 +32,14 @@
    * 复制文件的操作（特别是`/ca/`文件夹）可能遇到SElinux上下文的错误，具体表现为尝试运行时出现`cannot load certificate`错误。解决方案：Termux中输入`su`进入系统终端模式，再输入命令`restorecon -v -R /data/data/com.termux`即可修复。
 
 6. `Systemless hosts`模块包安装后可在`/sbin/.magisk/modules/hosts/system/etc`找到`hosts`文件，第5步中我们已经将Hosts转换为Unix格式，现可自行选择直接替换文件或文本编辑器打开进行复制粘贴。
+   > 题外话：`Systemless hosts`模块包一般主要用于去广告，推荐[anti-AD](https://github.com/privacy-protection-tools/anti-AD)。
 
 7. 复制`RootCA.crt`到手机存储，Android系统设置→安全→凭据存储→从SD卡导入，选择`RootCA.crt`导入。
    * 注意用户证书仅对浏览器有效，如Chromium/Chrome/Webview，App无法使用用户证书。如果需要App使用证书可选择进行下一步操作。
 
 8. （可选）Magisk模块选项卡中搜索`Move Certificates`模块后，安装重启后即可将用户证书移动至系统证书。
+
+![movecert](https://user-images.githubusercontent.com/72609717/103642898-b99abf00-4f4b-11eb-93a3-95f7d2d8e402.png)
 
 ## 运行
 以下命令在Termux中输入。
