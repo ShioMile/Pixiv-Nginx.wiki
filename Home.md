@@ -4,7 +4,7 @@
 自2018年8月起，[GFW](https://zh.wikipedia.org/wiki/%E9%98%B2%E7%81%AB%E9%95%BF%E5%9F%8E)封锁升级，包括Pixiv、维基百科在内的常见境外网站，由[DNS污染](https://zh.wikipedia.org/wiki/%E5%9F%9F%E5%90%8D%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%BC%93%E5%AD%98%E6%B1%A1%E6%9F%93)升级到基于[SNI](https://zh.wikipedia.org/wiki/%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%90%8D%E7%A7%B0%E6%8C%87%E7%A4%BA)检测的[RST](https://zh.wikipedia.org/wiki/TCP%E9%87%8D%E7%BD%AE%E6%94%BB%E5%87%BB)。
 
 ## 原理
-该工具利用常见的Nginx反向代理配置，通过在反代配置文件中进行“域祓除”（Nignx反向代理中，ClientHello默认不发送SNI，即`proxy_ssl_server_name`[默认为 off](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_ssl_server_name)）。大部分网站因兼容旧版不支持SNI的浏览器允许无SNI访问网站，从而绕过封锁。理论上支持所有遭SNI RST封锁的网站。
+本项目使用常见的Nginx反向代理配置修改而来。Nginx反代配置中ClientHello默认不发送SNI，即`proxy_ssl_server_name`[默认为 off](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_ssl_server_name)）。大部分网站因兼容不支持SNI的旧版浏览器需要，允许无SNI访问网站，从而绕过封锁。理论上支持所有遭SNI RST封锁的网站。
 
 ## 使用方法
 * [[Windows|使用指南（Windows）]]
@@ -35,7 +35,7 @@
 `openssl s_client -connect <域名>:443 -proxy 127.0.0.1:1080`
 
 比对输出结果，若不一致，则客户端/浏览器必须发送SNI。
-> `127.0.0.1:1080`为Shadowsocks默认本地端口，若使用其它代理软件如Tor、I2P等请自行修改端口号。
+> `127.0.0.1:1080`为[Shadowsocks](https://github.com/shadowsocks/shadowsocks-windows)的默认本地端口，若使用其它代理软件如Tor、I2P等请自行修改端口号。
 
 #### 方法二：使用[SSLlabs](https://www.ssllabs.com/ssltest/index.html)进行检测。
 
