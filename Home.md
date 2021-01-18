@@ -1,8 +1,15 @@
 # Pixiv-Nginx 说明书
 
-## 背景
+## 前言
 
-自2018年8月起，[GFW](https://zh.wikipedia.org/wiki/%E9%98%B2%E7%81%AB%E9%95%BF%E5%9F%8E)封锁升级，包括Pixiv、维基百科在内的常见境外网站，由[DNS污染](https://zh.wikipedia.org/wiki/%E5%9F%9F%E5%90%8D%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%BC%93%E5%AD%98%E6%B1%A1%E6%9F%93)升级到基于[SNI](https://zh.wikipedia.org/wiki/%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%90%8D%E7%A7%B0%E6%8C%87%E7%A4%BA)检测的[RST](https://zh.wikipedia.org/wiki/TCP%E9%87%8D%E7%BD%AE%E6%94%BB%E5%87%BB)，原本通过Hosts文件进行本地域名解析的访问方式在上述网站中失效。
+自2018年8月起，[防火长城](https://zh.wikipedia.org/wiki/%E9%98%B2%E7%81%AB%E9%95%BF%E5%9F%8E)（Great Fire Wall, GFW）封锁升级，包括Pixiv、维基百科在内的常见境外网站，由[域名服务器缓存污染](https://zh.wikipedia.org/wiki/%E5%9F%9F%E5%90%8D%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%BC%93%E5%AD%98%E6%B1%A1%E6%9F%93)（简称 DNS污染/DNS cache pollution，又名 DNS投毒/DNS cache poisoning）升级到基于[服务器名称指示](https://zh.wikipedia.org/wiki/%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%90%8D%E7%A7%B0%E6%8C%87%E7%A4%BA)（Server Name Indication, SNI）检测的[TCP重置攻击](https://zh.wikipedia.org/wiki/TCP%E9%87%8D%E7%BD%AE%E6%94%BB%E5%87%BB)（TCP reset attack, RST）。
+
+通过Hosts文件进行本地域名解析的访问方式在上述网站中失效。
+* 症状：Chromium系浏览器会**立即**显示`连接已被重置` `ERR_CONNECTION_RESET`，Firefox则是`建立安全连接失败` `PR_CONNECT_RESET_ERROR`。
+* 使用[cURL](https://github.com/curl/curl/releases)命令可快速查询网站是否被SNI-RST：
+  * `curl -H "Host:<域名>" --resolve <域名>:443:<IP> https://<域名>`
+
+  `<域名>`处填**网址**，`<IP>`处填写**正确IP**（由第三方IP查询网站获得），当显示错误`failed to receive handshake, SSL/TLS connection failed`则表示该网站已被SNI-RST。
 
 ## 原理
 
@@ -16,16 +23,17 @@
 ## [[常见问题]]
 
 ## 目前支持的网站
-- [X] Pixiv（`*.pixiv.net`）
+- [X] Pixiv（`*pixiv.net`）
 - [X] 维基百科（`*.wikipedia.org`, `zh.wikiquote.org`）
 - [X] Steam社区（`steamcommunity.com`）
-- [X] Amazon日本（`*.amazon.co.jp`）
+- [X] Amazon日本（`amazon.co.jp`）
 - [X] Nyaa（`*.nyaa.si`）
 - [X] ApkMirror（`www.apkmirror.com`）
-- [x] E-Hentai（`*.e-hentai.org`, `exhentai.org`）
+- [x] E-Hentai（`e-hentai.org`, `exhentai.org`）
 - [X] MEGA（`mega.nz`）
 - [X] OneDrive（`onedrive.live.com`）
 - [X] Imgur（`imgur.com`，中国IP用户[无法匿名上传](https://help.imgur.com/hc/en-us/articles/207868493-Blocked-from-Uploading)，需注册使用。）
+- [X] Vimeo（`vimeo.com`）
 
 ### 无法支持的网站
 
@@ -37,15 +45,15 @@
 
 `openssl s_client -connect <域名>:443 -proxy 127.0.0.1:1080`
 
-比对输出结果，若不一致，则客户端/浏览器必须发送SNI。
+输入上述两项命令，比对输出结果。若结果不一致，则客户端/浏览器必须发送SNI。
 > `127.0.0.1:1080`为[Shadowsocks](https://github.com/shadowsocks/shadowsocks-windows)的默认本地端口，若使用其它代理软件如Tor、I2P等请自行修改端口号。
 
 #### 方法二：使用[SSLlabs](https://www.ssllabs.com/ssltest/index.html)进行检测
 
-SSLlabs是用来检测网站SSL加密强度等全方位检测的网站并给予评分，其中一项`Handshake Simulation`检测便是模拟各种设备/浏览器访问网站，包括不支持SNI的设备/浏览器。必须指定SNI的网站会标识：`This site works only in browsers with SNI support`（该网站仅在具有SNI支持的浏览器中可访问）。虽然是笨办法但可读性强。
+SSLlabs是用来检测网站SSL加密强度等全方位检测的网站并给予评分，其中一项`Handshake Simulation`检测便是模拟各种设备/浏览器访问网站，包括不支持SNI的设备/浏览器。必须指定SNI的网站会标识：`This site works only in browsers with SNI support`（该网站仅在具有SNI支持的浏览器中可访问）。虽然方法较笨但可读性强非常直观。
 
 <details>
-<summary><strong>例子</strong></summary>
+<summary><strong>案例</strong></summary>
 
 * `apkmirror.com`（Cloudflare），无需SNI。
 
