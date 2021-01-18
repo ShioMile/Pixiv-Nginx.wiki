@@ -2,7 +2,7 @@
 
 ## 前言
 
-自2018年8月起，[防火长城](https://zh.wikipedia.org/wiki/%E9%98%B2%E7%81%AB%E9%95%BF%E5%9F%8E)（Great Fire Wall, GFW）封锁升级，包括Pixiv、维基百科在内的常见境外网站，由[域名服务器缓存污染](https://zh.wikipedia.org/wiki/%E5%9F%9F%E5%90%8D%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%BC%93%E5%AD%98%E6%B1%A1%E6%9F%93)（简称 DNS污染/DNS cache pollution，又名 DNS投毒/DNS cache poisoning）升级到基于[服务器名称指示](https://zh.wikipedia.org/wiki/%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%90%8D%E7%A7%B0%E6%8C%87%E7%A4%BA)（Server Name Indication, SNI）检测的[TCP重置攻击](https://zh.wikipedia.org/wiki/TCP%E9%87%8D%E7%BD%AE%E6%94%BB%E5%87%BB)（TCP reset attack, RST）。
+自2018年8月起，[防火长城](https://zh.wikipedia.org/wiki/%E9%98%B2%E7%81%AB%E9%95%BF%E5%9F%8E)（Great Fire Wall, GFW）封锁升级，包括Pixiv、维基百科在内的常见境外网站，由[域名服务器缓存污染](https://zh.wikipedia.org/wiki/%E5%9F%9F%E5%90%8D%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%BC%93%E5%AD%98%E6%B1%A1%E6%9F%93)（DNS cache pollution, 简称 DNS污染，又名 DNS投毒/DNS cache poisoning）升级到基于[服务器名称指示](https://zh.wikipedia.org/wiki/%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%90%8D%E7%A7%B0%E6%8C%87%E7%A4%BA)（Server Name Indication, SNI）检测的[TCP重置攻击](https://zh.wikipedia.org/wiki/TCP%E9%87%8D%E7%BD%AE%E6%94%BB%E5%87%BB)（TCP reset attack, RST）。
 
 通过Hosts文件进行本地域名解析的访问方式在上述网站中失效。
 * 症状：Chromium系浏览器会**立即**显示`连接已被重置` `ERR_CONNECTION_RESET`，Firefox则是`建立安全连接失败` `PR_CONNECT_RESET_ERROR`。
@@ -17,8 +17,8 @@
 
 ## 使用方法
 
-| [[Windows\|使用指南（Windows）]] | [[Android\|使用指南（Android）]] |
-| --- | --- |
+| [[Windows\|使用指南（Windows）]] | \| |[[Android\|使用指南（Android）]] |
+| --- | --- |--- |
 
 ## [[常见问题]]
 
