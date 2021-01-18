@@ -43,7 +43,7 @@
 
 `openssl s_client -connect <域名>:443 -noservername -proxy 127.0.0.1:1080`
 
-`openssl s_client -connect <域名>:443 -proxy 127.0.0.1:1080`
+`openssl s_client -connect <域名>:443 -servername <域名> -proxy 127.0.0.1:1080`
 
 输入上述两项命令，比对输出结果。若结果不一致，则客户端/浏览器必须发送SNI。
 > `127.0.0.1:1080`为[Shadowsocks](https://github.com/shadowsocks/shadowsocks-windows)的默认本地端口，若使用其它代理软件如Tor、I2P等请自行修改端口号。
