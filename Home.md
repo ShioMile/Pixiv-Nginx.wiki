@@ -6,7 +6,7 @@
 
 通过Hosts文件进行本地域名解析的访问方式在上述网站中失效。
 * 症状：Chromium系浏览器会**立即**显示`连接已被重置` `ERR_CONNECTION_RESET`，Firefox则是`建立安全连接失败` `PR_CONNECT_RESET_ERROR`。
-* 使用[cURL](https://github.com/curl/curl/releases)命令可快速查询网站是否被SNI-RST：
+* 使用cURL命令（Win10已自带，版本较旧）可快速查询网站是否被SNI-RST：
   * `curl -H "Host:<域名>" --resolve <域名>:443:<IP> https://<域名>`
 
   `<域名>`处填**网址**，`<IP>`处填写**正确IP**（由第三方IP查询网站获得），当显示错误`failed to receive handshake, SSL/TLS connection failed`则表示该网站已被SNI-RST。
