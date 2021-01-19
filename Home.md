@@ -23,7 +23,7 @@
 ## [[常见问题]]
 
 ## 目前支持的网站
-- [X] Pixiv（`*pixiv.net`）
+- [X] Pixiv（`pixiv.net`）
 - [X] 维基百科（`*.wikipedia.org`, `zh.wikiquote.org`）
 - [X] Steam社区（`steamcommunity.com`）
 - [X] Amazon日本（`amazon.co.jp`）
@@ -45,7 +45,7 @@
 
 `openssl s_client -connect <域名>:443 -servername <域名> -proxy 127.0.0.1:1080`
 
-输入上述两项命令，比对输出结果。若结果不一致，则客户端/浏览器必须发送SNI。
+输入上述两项命令，比对输出结果（比如输出结果长度、有无报错、证书是否一致等）。若结果不一致，则表明服务器要求客户端/浏览器必须发送SNI。
 > `127.0.0.1:1080`为[Shadowsocks](https://github.com/shadowsocks/shadowsocks-windows)的默认本地端口，若使用其它代理软件如Tor、I2P等请自行修改端口号。
 
 #### 方法二：使用[SSLlabs](https://www.ssllabs.com/ssltest/index.html)进行检测
