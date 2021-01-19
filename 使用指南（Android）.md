@@ -1,4 +1,4 @@
-# Andorid 版使用教程
+以下为Android平台上的教程。
 
 ## 准备工作
 * 已Root的Android手机。
