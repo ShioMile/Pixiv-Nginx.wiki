@@ -17,7 +17,7 @@
 
 <details>
 <summary><strong>Tip: 快速查询网站是否被SNI-RST（点击展开）</strong></summary>
-反复写入Hosts文件观察浏览器错误代码来验证SNI-RST过于麻烦，可使用cURL命令（Win10已自带，版本较旧）可快速查询网站是否被SNI-RST：
+通过反复写入Hosts文件来观察浏览器错误代码来验证网站是否SNI-RST又蠢又麻烦（且Hosts不一定立即生效，有时甚至需要重启设备），因此可使用cURL命令（Win10已自带，版本较旧）可快速查询网站是否被SNI-RST：
 
  `curl -H "Host:<域名>" --resolve <域名>:443:<IP> https://<域名>`
 
