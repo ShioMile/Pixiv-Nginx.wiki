@@ -35,11 +35,11 @@
 ## [[常见问题]]
 
 ## 目前支持的网站
-- [X] Pixiv（`pixiv.net`）
-- [X] 维基百科（`*.wikipedia.org`, `zh.wikiquote.org`）
+- [X] Pixiv（`pixiv.net`, `i.pximg.net`）
+- [X] 维基百科（`wikipedia.org`, `zh.wikiquote.org`）
 - [X] Steam社区（`steamcommunity.com`）
 - [X] Amazon日本（`amazon.co.jp`）
-- [X] Nyaa（`*.nyaa.si`）
+- [X] Nyaa（`nyaa.si`）
 - [X] ApkMirror（`www.apkmirror.com`）
 - [x] E-Hentai（`e-hentai.org`, `exhentai.org`）
 - [X] MEGA（`mega.nz`）
@@ -49,7 +49,7 @@
 
 ### 无法支持的网站
 
-大量使用Cloudflare及Amazon CloudFront的CDN网站必须指定SNI才能访问，因而无法支持。可通过两种方法查询：
+大量使用Cloudflare及Amazon CloudFront的CDN网站由于其特性必须指定SNI才能访问，因而无法支持。可通过两种方法查询：
 
 #### 方法一：使用OPENSSL命令
 
