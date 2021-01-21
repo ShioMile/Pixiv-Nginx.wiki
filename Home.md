@@ -7,7 +7,7 @@
 通过Hosts文件进行本地域名解析的访问方式在上述网站中失效。
 
 ## 原理
-现行的TLS协议中，客户端与服务器必须通过7次握手（Handshake）才能建立加密连接，而在第1次握手即ClientHello中，向服务器发送的SNI是**明文**的，因此GFW很轻易地探测到用户所访问的网站域名，通过向客户端和服务器同时发送Reset（重置）包，从而阻断加密连接的建立。
+现行的TLS协议中，客户端与服务器必须通过7次握手（Handshake）才能建立加密连接，而在第1次握手即ClientHello中，向服务器发送的SNI是**明文**的，因此GFW很轻易地探测到用户所访问的网站域名，通过向客户端和服务器同时发送Reset（重置）包，使连接双方都认为对方关闭了连接，从而阻断加密连接的建立。
 
 目前DNS污染仍是GFW封锁网站主要手段，被SNI-RST的网站一般保留DNS污染的封锁方式（浏览器提示`连接超时`），而尝试通过向Hosts文件写入正确IP进行本地域名解析后，Chromium系浏览器会**立即**显示`连接已被重置`、`ERR_CONNECTION_RESET`，Firefox则是`建立安全连接失败`、`PR_CONNECT_RESET_ERROR`。
 
@@ -17,11 +17,14 @@
 
 <details>
 <summary><strong>Tip: 快速查询网站是否被SNI-RST（点击展开）</strong></summary>
-通过反复写入Hosts文件来观察浏览器错误代码来验证网站是否SNI-RST又蠢又麻烦（且Hosts不一定立即生效，有时甚至需要重启设备），因此可使用cURL命令（Win10已自带，版本较旧）可快速查询网站是否被SNI-RST：
+<br>
+通过反复写入Hosts文件来观察浏览器错误代码来验证网站是否SNI-RST的方法又蠢又麻烦（且Hosts不一定立即生效，有时甚至需要重启设备），因此可使用cURL命令（Win10已自带，版本较旧）可快速查询网站是否被SNI-RST：
 
- `curl -H "Host:<域名>" --resolve <域名>:443:<IP> https://<域名>`
+`curl -H "Host:<域名>" --resolve <域名>:443:<IP> https://<域名>`
 
-`<域名>`处填**网址**，`<IP>`处填写**正确IP**（由第三方IP查询网站获得），当显示错误`curl: (35) failed to receive handshake, SSL/TLS connection failed`（此为Win10自带的cURL v7.55.1的所输出的错误提示，新版已是`curl: (35) OpenSSL SSL_connect: Connection was reset in connection to <域名>:443`）则表示该网站已被SNI-RST。
+`<域名>`处填**网址**，`<IP>`处填写**正确IP**（由第三方IP查询网站获得），当显示错误`curl: (35) failed to receive handshake, SSL/TLS connection failed`则表示该网站已被SNI-RST。
+> 此为Win10自带的cURL v7.55.1的所输出的错误提示，新版则为`curl: (35) OpenSSL SSL_connect: Connection was reset in connection to <域名>:443`（如上图所示）。
+
 </details>
 
 ## 使用方法
@@ -63,6 +66,7 @@ SSLlabs是用来检测网站SSL加密强度等全方位检测的网站并给予�
 
 <details>
 <summary><strong>案例（点击展开）</strong></summary>
+<br>
 
 * `apkmirror.com`（Cloudflare），无需SNI。
 
